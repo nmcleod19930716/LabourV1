@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Labour Events Timer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="app-bar">
+    <h1>Labour Events Timer</h1>
+    <button id="installBtn" class="ghost" title="Install App">Install</button>
+  </header>
+
+  <main>
+    <section class="case-header">
+      <label>
+        Client initials
+        <input id="clientInitials" placeholder="e.g., AB" maxlength="6">
+      </label>
+      <button id="newCaseBtn" class="primary">New Case</button>
+      <select id="caseSelect"></select>
+      <button id="deleteCaseBtn" class="danger">Delete Case</button>
+    </section>
+
+    <section class="button-scroller" id="buttonScroller">
+      <!-- buttons injected by JS -->
+    </section>
+
+    <section class="timeline">
+      <h2>Timeline</h2>
+      <div id="eventsList" class="events"></div>
+    </section>
+  </main>
+
+  <footer class="toolbar">
+    <button id="exportCSVBtn">Export CSV</button>
+    <button id="printBtn">Print / Save PDF</button>
+    <button id="aboutBtn">About</button>
+  </footer>
+
+  <dialog id="editorDialog">
+    <form method="dialog" class="sheet">
+      <h3>Edit Event</h3>
+      <label>Type
+        <select id="editType"></select>
+      </label>
+      <label>Time
+        <input id="editTime" type="datetime-local">
+      </label>
+      <label>Notes
+        <input id="editNotes" placeholder="Optional notes or Apgar score">
+      </label>
+      <menu>
+        <button id="deleteEventBtn" class="danger">Delete</button>
+        <div class="spacer"></div>
+        <button value="cancel">Cancel</button>
+        <button id="saveEventBtn" value="default">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="aboutDialog">
+    <form method="dialog" class="sheet">
+      <h3>About</h3>
+      <p>This app records labour and immediate postpartum events offline on your iPad. Install it via Safari’s share menu → <b>Add to Home Screen</b>.</p>
+      <p>Data stays on your device in IndexedDB.</p>
+      <menu><button value="default">Close</button></menu>
+    </form>
+  </dialog>
+</body>
+</html>

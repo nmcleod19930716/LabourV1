@@ -1,0 +1,44 @@
+
+:root{
+  --bg: #0f1115; --card:#161925; --text:#eef2ff; --muted:#a6adbb;
+  --accent:#7c9cff; --accent-weak:#2b355b; --danger:#ff6b6b;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif}
+h1,h2,h3{margin:.2rem 0 .6rem}
+.app-bar{position:sticky;top:0;background:linear-gradient(180deg, #10131d, #0f1115);border-bottom:1px solid #23283a;display:flex;gap:.5rem;align-items:center;padding: .75rem 1rem;z-index:5}
+.app-bar h1{font-size:1.1rem;font-weight:700;letter-spacing:.3px}
+.app-bar .ghost{margin-left:auto;background:none;color:var(--muted);border:1px solid #2b2f43;border-radius:10px;padding:.4rem .7rem}
+main{padding:1rem;max-width:1200px;margin:0 auto}
+.case-header{display:grid;grid-template-columns:1fr auto auto auto;gap:.5rem;align-items:end;margin-bottom:.75rem}
+label{display:flex;flex-direction:column;gap:.25rem;color:var(--muted);font-size:.9rem}
+input,select,button{height:40px;border-radius:10px;border:1px solid #2b2f43;background:#0f1220;color:var(--text);padding:.4rem .6rem}
+input:focus,select:focus{outline:2px solid var(--accent-weak)}
+button{cursor:pointer;transition:transform .06s ease, background .2s ease, border-color .2s ease}
+button:active{transform:scale(.98)}
+button.primary{background:linear-gradient(180deg,#2b3b7a,#26315f);border-color:#3a4a8b}
+button.danger{background:linear-gradient(180deg,#6b2b2b,#4a2323);border-color:#8b3a3a}
+.toolbar{position:sticky;bottom:0;display:flex;gap:.5rem;justify-content:center;background:linear-gradient(0deg, #10131d, #0f1115);border-top:1px solid #23283a;padding:.5rem 1rem}
+.button-scroller{display:flex;gap:.5rem;overflow:auto;padding:.25rem 0 .75rem}
+.event-btn{border:1px solid #2b2f43;background:#11162a;padding:.6rem .8rem;border-radius:14px;white-space:nowrap;font-weight:600}
+.event-btn[data-cat="Labour"]{background:#141a30;border-color:#2e4575}
+.event-btn[data-cat="Neonatal"]{background:#14282b;border-color:#2b6b6b}
+.event-btn[data-cat="Procedures"]{background:#2a1625;border-color:#6b2b5d}
+.event-btn[data-cat="Postnatal"]{background:#1e2a16;border-color:#4a6b2b}
+.event-btn[data-cat="Other"]{background:#2a1f16;border-color:#6b4d2b}
+.timeline{margin-top:.75rem}
+.events{display:flex;flex-direction:column;gap:.5rem}
+.card{background:var(--card);border:1px solid #23283a;border-radius:16px;padding:.75rem;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:pop .15s ease both}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+.row{display:flex;align-items:center;gap:.75rem}
+.row .time{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.row small{color:var(--muted)}
+.tag{font-size:.75rem;padding:.15rem .45rem;border-radius:999px;border:1px solid #2b2f43;color:var(--muted)}
+.actions{display:flex;gap:.4rem;margin-top:.5rem}
+.actions button{height:34px}
+dialog{border:none;border-radius:16px;padding:0;background:transparent}
+.sheet{background:var(--card);border:1px solid #23283a;border-radius:16px;padding:1rem;min-width:min(90vw,560px)}
+menu{display:flex;gap:.5rem;align-items:center;margin-top:.75rem}
+menu .spacer{flex:1}
+.empty{opacity:.6;text-align:center;padding:1.2rem;border:1px dashed #2b2f43;border-radius:16px}
